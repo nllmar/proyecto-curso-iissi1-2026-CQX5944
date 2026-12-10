@@ -37,7 +37,7 @@ Además, la aplicación permitirá consultar las reservas y el estado de ellas, 
 
 - **Información de alérgenos:** Información proporcionada por el establecimiento sobre los alérgenos de los productos ofrecidos.
 
-- **Línea de reserva:** Registro que relaciona una reserva con un pack e indica su cantidad y precio unitario.
+- **Línea de reserva:** Registro que relaciona una reserva con un pack e indica cuántas unidades de ese pack se han reservado y el importe acordado por todas ellas al confirmar la reserva.
 
 - **Oferta:** Publicación de un pack para una fecha concreta, con un precio, una disponibilidad y una franja de recogida.
 
@@ -164,8 +164,10 @@ para conocer la situación de mis reservas actuales y anteriores.
 #### R.F.05. CONSULTA DEL DETALLE DE UNA RESERVA
 
 Como cliente  
-quiero consultar el detalle de una de mis reservas mediante Reserva, Pack y Línea de Reserva, incluyendo los packs, sus cantidades, el precio unitario aplicado, el importe de cada línea y el importe total calculado como la suma de los importes de sus líneas,  
+quiero consultar el detalle de una de mis reservas, incluyendo los packs, sus cantidades, el precio unitario aplicado, el importe de cada línea y el importe total,  
 para comprobar qué productos he reservado y cuánto debo pagar.
+
+El precio unitario aplicado se obtiene dividiendo el importe guardado de cada línea entre su cantidad. El importe total de la reserva se calcula sumando los importes de todas sus líneas.
 
 #### R.F.06. CONSULTA DE RESERVAS PENDIENTES
 
@@ -224,14 +226,14 @@ para identificar al personal de cada negocio y delimitar su acceso a las ofertas
 #### R.I.04 INFORMACIÓN SOBRE LAS OFERTAS DE PACKS
 
 Como empleado del establecimiento  
-quiero almacenar la información de las ofertas de mi negocio mediante la entidad Pack, incluyendo su identificador, establecimiento, nombre, descripción del contenido, información de alérgenos, tipo, precio de referencia, precio reducido, fecha de recogida, hora de inicio, hora de fin y unidades disponibles,  
+quiero almacenar la información de las ofertas de mi negocio mediante la entidad Pack, incluyendo su identificador, establecimiento, nombre, descripción del contenido, tipo, precio de referencia, precio reducido, fecha de recogida, hora de inicio, hora de fin y unidades disponibles,  
 para conservar las características de los packs ofrecidos y sus condiciones de venta y recogida.
 
 #### R.I.05 INFORMACIÓN SOBRE RESERVAS
 
 Como empleado del establecimiento  
-quiero almacenar la información de las reservas mediante la entidad Reserva, incluyendo su identificador, cliente, establecimiento, fecha y hora de realización y estado, así como los packs incluidos, sus cantidades y los precios unitarios aplicados mediante la clase de asociación Línea de Reserva,  
-para conservar los productos solicitados y las condiciones acordadas al confirmar cada reserva.
+quiero almacenar la información de las reservas mediante la entidad Reserva, incluyendo su identificador, cliente, establecimiento, fecha y hora de realización y estado, así como los packs incluidos, sus cantidades y los importes fijados al confirmar mediante la clase de asociación Línea de Reserva,  
+para conservar los productos solicitados y las condiciones acordadas para cada reserva.
 
 #### R.I.06 INFORMACIÓN SOBRE RESEÑAS
 
@@ -350,13 +352,13 @@ para anular una reserva dentro del plazo permitido y permitir que otros clientes
 #### R.N.10 CONSERVACIÓN DEL PRECIO DE LAS RESERVAS
 
 Como cliente  
-quiero que cada línea conserve el precio reducido aplicado al confirmar la reserva, aunque posteriormente cambie el precio de la oferta, y que el total se calcule sumando la cantidad por el precio unitario de cada línea,  
+quiero que, al confirmar la reserva, se guarde el importe de cada línea multiplicando la cantidad reservada por el precio reducido vigente en ese momento, que dicho importe se conserve aunque cambie el precio de la oferta y que el total de la reserva sea la suma de los importes de sus líneas,  
 para pagar el importe acordado al realizar la reserva.
 
 -> **Pruebas de aceptación**
 
-- Comprobar que una reserva de 2 unidades a 4 € conserva su total de 8 € aunque el precio de la oferta cambie después.
-- Verificar que el total de una reserva con varias líneas es la suma de sus cantidades multiplicadas por los precios unitarios guardados.
+- Confirmar una reserva de dos unidades de un pack a 4 € y comprobar que el importe guardado de la línea es de 8 €. Cambiar después el precio reducido del pack a 5 € y verificar que el importe de la línea sigue siendo de 8 €.
+- Consultar una reserva con dos líneas cuyos importes guardados son 8 € y 3 € y verificar que el importe total calculado es de 11 €.
 
 
 #### R.N.11 CONTROL DEL REGISTRO DE RECOGIDAS
