@@ -94,8 +94,8 @@ WHERE e.id = 2
 ORDER BY p.fechaRecogida, p.horaInicioRecogida, r.id, p.id;
 
 
--- 7. RF.07: consultar las unidades y el rango de precios de los
--- packs disponibles, agrupados por tipo.
+-- 7. RF.07: consultar las unidades y el rango de precios por tipo de pack
+-- para mañana, incluyendo los packs agotados.
 
 SELECT p.tipo,
        SUM(p.unidadesDisponibles) AS unidades,
@@ -105,11 +105,9 @@ FROM Usuario e
 JOIN Pack p ON p.establecimientoId = e.establecimientoId
 WHERE e.id = 2
   AND e.rol = 'EMPLEADO'
-  AND p.unidadesDisponibles > 0
-  AND NOW() < TIMESTAMP(p.fechaRecogida, p.horaInicioRecogida)
+  AND p.fechaRecogida = DATE_ADD(CURDATE(), INTERVAL 1 DAY)
 GROUP BY p.tipo
 ORDER BY p.tipo;
-
 
 -- 8. RF.08: resumir la actividad del establecimiento del empleado 2
 -- por fecha de recogida.
