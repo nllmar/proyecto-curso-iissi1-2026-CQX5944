@@ -542,6 +542,9 @@ para proteger las reservas de los clientes y la información operativa de los es
 
 ## 7. Modelo relacional en 3FN
 
+Relaciones obtenidas al aplicar la transformación del modelo conceptual.
+
+```
 Establecimiento(id, nombreComercial, direccion, telefono, descripcion)
     PK(id)
 
@@ -579,7 +582,7 @@ Resena(id, reservaId, puntuacion, comentario, fechaPublicacion)
     PK(id)
     AK(reservaId)
     FK(reservaId)/Reserva(id)
-
+```
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
 En el modelo conceptual se ha definido una jerarquía de especialización con Usuario como superclase y Cliente, Empleado y Administrador como subclases. La jerarquía es completa porque todos los usuarios pertenecen a una de las tres subclases, y disjunta porque cada usuario pertenece a una sola.
