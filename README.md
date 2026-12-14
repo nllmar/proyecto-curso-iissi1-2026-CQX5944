@@ -59,7 +59,7 @@ Además, la aplicación permitirá consultar las reservas y el estado de ellas, 
 
 - **Reseña:** Puntuación y comentario de un cliente sobre una reserva recogida.
 
-- **Tipo de pack:** Clasificación de la oferta: panadería, comida preparada o productos variados.
+-- **Tipo de pack:** Etiqueta de texto que describe la oferta, como Pan, Fruta o Repostería.
 
 - **Unidades disponibles:** Cantidad de packs que todavía pueden reservarse.
 
