@@ -201,9 +201,7 @@ quiero consultar los usuarios registrados, incluyendo su identificador, nombre, 
 para supervisar las cuentas existentes.
 
 
-
-#### 4.1.1. Requisitos de información
-#### 4.1.1. Requisitos de información
+### 4.1.1. Requisitos de información
 
 #### R.I.01 INFORMACIÓN SOBRE USUARIOS
 
@@ -241,7 +239,7 @@ Como cliente
 quiero almacenar mi valoración de una reserva recogida mediante la entidad Reseña, incluyendo su identificador, reserva asociada, puntuación, comentario opcional y fecha de publicación,  
 para dejar constancia de mi experiencia con el establecimiento.
 
-#### 4.1.2. Reglas de negocio  
+### 4.1.2. Reglas de negocio  
 #### R.N.01 CORREO ELECTRÓNICO ÚNICO
 
 Como administrador del sistema  
@@ -433,7 +431,7 @@ para proteger las reservas de los clientes y la información operativa de los es
 
 ## 5. Modelo conceptual
 
-### 5.1. Diagramas de clases UML -- quitar precio unitario, cambiar verbo de reserva-establecimiento
+### 5.1. Diagramas de clases UML
 <img width="1142" height="1312" alt="IISSI1 (1)" src="https://github.com/user-attachments/assets/7cb49ffd-51d1-4fc9-9ddd-c2b010f5dd66" />
 
 ### 5.2. Escenarios de prueba
@@ -596,7 +594,7 @@ Se ha elegido esta estrategia porque las tres subclases comparten los mismos dat
 
 ### 8. Matriz de trazabilidad MC/SQL
 
-En esta sección se relaciona el modelo conceptual (entidades, asociaciones y reglas de negocio) con los elementos implementados en SQL (tablas, restricciones declarativas definidas en el `CREATE TABLE`, triggers, procedimientos y funciones). Se divide en tres tablas para facilitar su lectura.
+En esta sección se relaciona el modelo conceptual (entidades, asociaciones y reglas de negocio) con los elementos implementados en SQL (tablas, restricciones declarativas definidas en el `CREATE TABLE`, triggers, procedimientos y funciones). Se divide en dos tablas para facilitar su lectura.
 
 #### 8.1. Correspondencia entre el modelo conceptual y las tablas SQL
 
