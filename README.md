@@ -434,13 +434,14 @@ para proteger las reservas de los clientes y la información operativa de los es
 ## 5. Modelo conceptual
 
 ### 5.1. Diagramas de clases UML -- quitar precio unitario, cambiar verbo de reserva-establecimiento
-
-<img width="1062" height="1142" alt="IISSI1_diagramaUML drawio" src="https://github.com/user-attachments/assets/87364370-4e5a-45b1-a707-0746f8f6ed40" />
-
+<img width="1142" height="1312" alt="IISSI1 (1)" src="https://github.com/user-attachments/assets/7cb49ffd-51d1-4fc9-9ddd-c2b010f5dd66" />
 
 ### 5.2. Escenarios de prueba
 
-<img width="1062" height="1372" alt="escenariosPrueba drawio" src="https://github.com/user-attachments/assets/e40ebe71-b702-47e7-9887-b1cab2d1dc60" />
+<img width="1135" height="1252" alt="EJEMPLO1" src="https://github.com/user-attachments/assets/15b3924e-108a-4c25-b106-98e2300c9ac3" />
+<img width="942" height="642" alt="EJEMPLO2 drawio" src="https://github.com/user-attachments/assets/eeb21f43-b3dc-459f-8da0-a05050e5497c" />
+<img width="1361" height="1425" alt="EJEMPLO3 drawio" src="https://github.com/user-attachments/assets/ddaae66c-141d-44ec-961f-6c78a5499b62" />
+<img width="832" height="1072" alt="EJemplo4 drawio" src="https://github.com/user-attachments/assets/dd813e4c-4afe-4dc9-a366-4873d0be334b" />
 
 
 ## 6. Matrices de trazabilidad
@@ -541,11 +542,53 @@ para proteger las reservas de los clientes y la información operativa de los es
 
 ## 7. Modelo relacional en 3FN
 
-- Relaciones obtenidas al aplicar la transformación del modelo conceptual.
+Establecimiento(id, nombreComercial, direccion, telefono, descripcion)
+    PK(id)
+
+Usuario(id, nombre, apellidos, correo, hashContrasena, rol, establecimientoId)
+    PK(id)
+    AK(correo)
+    FK(establecimientoId)/Establecimiento(id)
+
+Pack(id, establecimientoId, nombre, descripcionContenido, tipo,
+     precioReferencia, precioReducido, fechaRecogida, horaInicioRecogida,
+     horaFinRecogida, unidadesDisponibles)
+    PK(id)
+    FK(establecimientoId)/Establecimiento(id)
+
+Alergeno(id, nombre)
+    PK(id)
+    AK(nombre)
+
+PackAlergeno(packId, alergenoId)
+    PK(packId, alergenoId)
+    FK(packId)/Pack(id)
+    FK(alergenoId)/Alergeno(id)
+
+Reserva(id, clienteId, establecimientoId, fechaRealizacion, estado)
+    PK(id)
+    FK(clienteId)/Usuario(id)
+    FK(establecimientoId)/Establecimiento(id)
+
+LineaReserva(reservaId, packId, cantidadPack, importeLinea)
+    PK(reservaId, packId)
+    FK(reservaId)/Reserva(id)
+    FK(packId)/Pack(id)
+
+Resena(id, reservaId, puntuacion, comentario, fechaPublicacion)
+    PK(id)
+    AK(reservaId)
+    FK(reservaId)/Reserva(id)
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
-- si se identificaron jerarquías en el MC.
+En el modelo conceptual se ha definido una jerarquía de especialización con Usuario como superclase y Cliente, Empleado y Administrador como subclases. La jerarquía es completa porque todos los usuarios pertenecen a una de las tres subclases, y disjunta porque cada usuario pertenece a una sola.
+
+Para transformar esta jerarquía se ha utilizado una única relación para toda la jerarquía, Usuario. El atributo rol identifica la subclase a la que pertenece cada fila y solo admite los valores CLIENTE, EMPLEADO y ADMINISTRADOR. Los datos comunes, como el nombre, los apellidos, el correo y la contraseña almacenada como hash, se guardan en esa relación. La clave alternativa sobre correo garantiza que el correo sea único entre todos los usuarios.
+
+La asociación «trabaja» se representa mediante Usuario.establecimientoId. Una restricción exige que este campo tenga valor cuando el usuario es un empleado y que quede vacío cuando es cliente o administrador. De forma similar, Reserva.clienteId referencia a Usuario, y el trigger de inserción de reservas comprueba que ese usuario tenga el rol CLIENTE.
+
+Se ha elegido esta estrategia porque las tres subclases comparten los mismos datos personales y la única información específica que hay que almacenar es el establecimiento del empleado. El campo rol permite distinguir los tres casos en la misma relación y aplicar la unicidad del correo a todos ellos.
 
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
