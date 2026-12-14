@@ -608,8 +608,9 @@ En esta sección se relaciona el modelo conceptual (entidades, asociaciones y re
 | `Alergeno` | Alergeno | — | `PK(id)`, `UNIQUE(nombre)` |
 | `PackAlergeno` | Tabla intermedia | Pack–Alergeno | `PK(packId, alergenoId)`, `FK(packId)`, `FK(alergenoId)` |
 | `Reserva` | Reserva | Cliente–Reserva, Reserva–Establecimiento | `PK(id)`, `FK(clienteId)`, `FK(establecimientoId)`, `ck_reserva_estado` |
-| `LineaReserva` | Línea de Reserva | Reserva–Línea de Reserva, Línea de Reserva–Pack | `PK(reservaId, packId)`, `FK(reservaId)`, `FK(packId)`, `ck_linea_cantidad`, `ck_linea_importe` |
+| `LineaReserva` | Clase de asociación de `Reserva–Pack` | Reserva–Pack («incluye») | `PK(reservaId, packId)`, `FK(reservaId)`, `FK(packId)`, `ck_linea_cantidad`, `ck_linea_importe` |
 | `Reseña` | Reseña | Reserva–Reseña | `PK(id)`, `UNIQUE(reservaId)`, `FK(reservaId)`, `ck_resena_puntuacion` |
+
 
 #### 8.2. Matriz de trazabilidad de reglas de negocio (SQL → RN)
 
