@@ -117,7 +117,16 @@ SELECT p.fechaRecogida,
        SUM(l.cantidadPack) AS unidadesEntregadas,
        SUM(l.importeLinea) AS importe
 FROM Usuario e
-JOIN Reserva r ON r.establecimientoId = e.estable
+JOIN Reserva r ON r.establecimientoId = e.establecimientoId
+JOIN LineaReserva l ON l.reservaId = r.id
+JOIN Pack p ON p.id = l.packId
+WHERE e.id = 2
+  AND e.rol = 'EMPLEADO'
+  AND r.estado = 'RECOGIDA'
+  AND p.fechaRecogida BETWEEN CURDATE()
+                          AND DATE_ADD(CURDATE(), INTERVAL 2 DAY)
+GROUP BY p.fechaRecogida
+ORDER BY p.fechaRecogida;
 
 -- 9. RF.09: consultar las reseñas y la puntuación media
 -- del establecimiento 1.
