@@ -226,6 +226,7 @@ para identificar al personal de cada negocio y delimitar su acceso a las ofertas
 Como empleado del establecimiento  
 quiero almacenar la información de las ofertas de mi negocio mediante la entidad Pack, incluyendo su identificador, establecimiento, nombre, descripción del contenido, tipo, precio de referencia, precio reducido, fecha de recogida, hora de inicio, hora de fin y unidades disponibles,  
 para conservar las características de los packs ofrecidos y sus condiciones de venta y recogida.
+Para cada pack se podrán registrar los alérgenos que contiene. Un pack puede tener registrados cero, uno o varios alérgenos.
 
 #### R.I.05 INFORMACIÓN SOBRE RESERVAS
 
