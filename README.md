@@ -594,25 +594,67 @@ La asociación «trabaja» se representa mediante Usuario.establecimientoId. Una
 Se ha elegido esta estrategia porque las tres subclases comparten los mismos datos personales y la única información específica que hay que almacenar es el establecimiento del empleado. El campo rol permite distinguir los tres casos en la misma relación y aplicar la unicidad del correo a todos ellos.
 
 
-### 8. Matriz de trazabilidad MC/SQL (opcional):
+### 8. Matriz de trazabilidad MC/SQL
 
-- Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
-- Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
+A continuación se presenta la trazabilidad entre los elementos del modelo conceptual (entidades, asociaciones y reglas de negocio) y su implementación en el modelo tecnológico SQL (tablas, restricciones declarativas definidas en el `CREATE TABLE`, triggers, procedimientos y funciones).
 
-|       | EntidadX   | AsociaciónX  | RestricciónX  | Entidad2 ...   | 
-|:-------|:-------|:-------|:-------|:-------|
-| TABLA-1 |        |        |        |        |
-| TABLA-2 |        |        |        |        |
-| TABLA-3 |        |        |        |        |
-| TABLA-4 |        |        |        |        |
-| TRIG-1 |        |        |        |        |
-| TRIG-2 | X      | X      |        | X      |
-| TRIG-3 |        | X      |        | X      |
-| TRIG-4 |        |        | X      |        |
-| CONST-1 |        |        |        |        |
-| CONST-2 | X      | X      |        | X      |
-| CONST-3 |        | X      |        | X      |
-| CONST-4 |        |        | X      |        |
+#### 8.1. Matriz general MC / Elementos SQL
+
+| Elemento SQL | Establecimiento | Usuario | Pack | Alergeno | Reserva | LineaReserva | Reseña | Empleado–Establecimiento | Establecimiento–Pack | Pack–Alergeno | Cliente–Reserva | Reserva–Establecimiento | Reserva–Pack | Reserva–Reseña | RN-01 | RN-02 | RN-03 | RN-04 | RN-05 | RN-06 | RN-07 | RN-08 | RN-09 | RN-10 | RN-11 | RN-12 |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **TABLA `Establecimiento`** | X | | | | | | | | | | | | | | | | | | | | | | | | | |
+| **TABLA `Usuario`** | | X | | | | | | X | | | | | | | | | | | | | | | | | | |
+| **TABLA `Pack`** | | | X | | | | | | X | | | | | | | | | | | | | | | | | |
+| **TABLA `Alergeno`** | | | | X | | | | | | | | | | | | | | | | | | | | | | |
+| **TABLA `PackAlergeno`** | | | | | | | | | | X | | | | | | | | | | | | | | | | |
+| **TABLA `Reserva`** | | | | | X | | | | | | X | X | | | | | | | | | | | | | | |
+| **TABLA `LineaReserva`** | | | | | | X | | | | | | | X | | | | | | X | | | | | | | |
+| **TABLA `Reseña`** | | | | | | | X | | | | | | | X | | | | | | | | | | | | |
+| **CONST `UNIQUE (Usuario.correo)`** | | X | | | | | | | | | | | | | X | | | | | | | | | | | |
+| **CONST `ck_usuario_rol`** | | X | | | | | | | | | | | | | | | | | | | | | | | | |
+| **CONST `ck_usuario_negocio`** | | X | | | | | | X | | | | | | | | | | | | | | | | | | |
+| **CONST `ck_pack_precio`** | | | X | | | | | | | | | | | | | X | | | | | | | | | | |
+| **CONST `ck_pack_stock`** | | | X | | | | | | | | | | | | | | X | | | | | | | | | |
+| **CONST `ck_pack_horario`** | | | X | | | | | | | | | | | | | | | X | | | | | | | | |
+| **CONST `UNIQUE (Alergeno.nombre)`** | | | | X | | | | | | | | | | | | | | | | | | | | | | |
+| **CONST `PK (PackAlergeno)`** | | | | | | | | | | X | | | | | | | | | | | | | | | | |
+| **CONST `ck_reserva_estado`** | | | | | X | | | | | | | | | | | | | | | | | X | | | | |
+| **CONST `PK (LineaReserva)`** | | | | | | X | | | | | | | X | | | | | | X | | | | | | | |
+| **CONST `ck_linea_cantidad`** | | | | | | X | | | | | | | | | | | | | | X | | | | | | |
+| **CONST `ck_linea_importe`** | | | | | | X | | | | | | | | | | | | | | | | | | X | | |
+| **CONST `UNIQUE (Reseña.reservaId)`** | | | | | | | X | | | | | | | X | | | | | | | | | | | | X |
+| **CONST `ck_resena_puntuacion`** | | | | | | | X | | | | | | | | | | | | | | | | | | | X |
+| **TRIG `bi_reserva`** | | X | | | X | | | | | | X | | | | | | | | | | | X | | | | |
+| **TRIG `bu_reserva`** | | | | | X | | | | | | X | X | | | | | | | | | | X | | | | |
+| **TRIG `bu_linea`** | | | | | | X | | | | | | | X | | | | | | | | | | | X | | |
+| **TRIG `bd_linea`** | | | | | | X | | | | | | | X | | | | | | | | | | | X | | |
+| **TRIG `bu_pack`** | | | X | | | X | | | X | | | | X | | | | | | X | | | | | | | |
+| **TRIG `bi_resena`** | | | | | X | | X | | | | | | | X | | | | | | | | | | | | X |
+| **TRIG `bu_resena`** | | | | | X | | X | | | | | | | X | | | | | | | | | | | | X |
+| **PROC `sp_confirmar_reserva`** | | X | X | | X | X | | | X | | X | X | X | | | | X | | X | X | X | | | X | | |
+| **PROC `sp_cancelar_reserva`** | | | X | | X | X | | | | | X | | X | | | | | | | | | | X | | | |
+| **PROC `sp_registrar_recogida`** | | X | | | X | | | X | | | | X | | | | | | | | | | | | | X | |
+| **PROC `sp_publicar_resena`** | | | | | X | | X | | | | X | | | X | | | | | | | | | | | | X |
+| **FUNC `fn_importe_total`** | | | | | X | X | | | | | | | X | | | | | | | | | | | X | | |
+
+#### 8.2. Resumen de trazabilidad por Regla de Negocio (RN → SQL)
+
+| Regla de negocio | Elementos SQL que la garantizan |
+|---|---|
+| **RN-01** (Correo electrónico único) | `UNIQUE` sobre `Usuario.correo`. |
+| **RN-02** (Validación del precio reducido) | `ck_pack_precio` (`precioConDescuento > 0 AND precioConDescuento < precioReferencia`). |
+| **RN-03** (Validación de la disponibilidad) | `ck_pack_stock` (`unidadesDisponibles >= 0`) y comprobación en `sp_confirmar_reserva`. |
+| **RN-04** (Validación de la franja de recogida) | `ck_pack_horario` (`horaInicioRecogida >= '00:00:00'`, `horaFinRecogida <= '23:59:59'` y `horaFinRecogida > horaInicioRecogida`). |
+| **RN-05** (Composición de las reservas) | `PK (reservaId, packId)` en `LineaReserva` (impide packs repetidos), `sp_confirmar_reserva` (al menos una línea, mismo establecimiento y fecha) y trigger `bu_pack` (protege establecimiento y franja de packs reservados). |
+| **RN-06** (Cantidades y existencias) | `ck_linea_cantidad` y transacción con `FOR UPDATE` en `sp_confirmar_reserva` (valida enteros positivos, stock suficiente y revierte todo si falla alguna línea). |
+| **RN-07** (Control del plazo de reserva) | Comprobación `SYSDATE() < TIMESTAMP(p.fechaRecogida, p.horaInicioRecogida)` en `sp_confirmar_reserva`. |
+| **RN-08** (Estados de las reservas) | `ck_reserva_estado`, trigger `bi_reserva` (fuerza estado inicial `'PENDIENTE'` y rol `'CLIENTE'`) y trigger `bu_reserva` (solo permite pasar de `'PENDIENTE'` a `'RECOGIDA'` o `'CANCELADA'`). |
+| **RN-09** (Control de cancelaciones) | `sp_cancelar_reserva` (valida titular, estado `'PENDIENTE'`, plazo abierto y devuelve el stock una sola vez dentro de la misma transacción). |
+| **RN-10** (Conservación del precio) | `ck_linea_importe`, cálculo y guardado en `sp_confirmar_reserva`, triggers `bu_linea` y `bd_linea` (inmutabilidad de líneas confirmadas) y función `fn_importe_total`. |
+| **RN-11** (Registro de recogidas) | `sp_registrar_recogida` (verifica empleado del mismo establecimiento, estado `'PENDIENTE'` y confirmación explícita de entrega y cobro). |
+| **RN-12** (Validación de reseñas) | `UNIQUE` sobre `Reseña.reservaId`, `ck_resena_puntuacion` (1 a 5), triggers `bi_resena` y `bu_resena` (solo reservas recogidas y vínculo inmutable) y `sp_publicar_resena` (titular y puntuación entera). |
+
+*(Nota: Las restricciones declarativas `CREATE TABLE` se aplican automáticamente a nivel de tabla; las reglas que involucran al actor de la sesión, comprobaciones temporales o cambios atómicos en varias tablas se garantizan operando mediante los procedimientos almacenados).*
 
 Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
 -- fin entregable 3 --
