@@ -545,16 +545,16 @@ para proteger las reservas de los clientes y la información operativa de los es
 Relaciones obtenidas al aplicar la transformación del modelo conceptual.
 
 ```
-Establecimiento(id, nombreComercial, direccion, telefono, descripcion)
+Establecimiento(id, nombreComercio, direccion, telefono, descripcion)
     PK(id)
 
-Usuario(id, nombre, apellidos, correo, hashContrasena, rol, establecimientoId)
+Usuario(id, nombre, apellidos, correo, contraseña, rol, establecimientoId)
     PK(id)
     AK(correo)
     FK(establecimientoId)/Establecimiento(id)
 
-Pack(id, establecimientoId, nombre, descripcionContenido, tipo,
-     precioReferencia, precioReducido, fechaRecogida, horaInicioRecogida,
+Pack(id, establecimientoId, nombre, descripcion, tipo,
+     precioReferencia, precioConDescuento, fechaRecogida, horaInicioRecogida,
      horaFinRecogida, unidadesDisponibles)
     PK(id)
     FK(establecimientoId)/Establecimiento(id)
@@ -568,7 +568,7 @@ PackAlergeno(packId, alergenoId)
     FK(packId)/Pack(id)
     FK(alergenoId)/Alergeno(id)
 
-Reserva(id, clienteId, establecimientoId, fechaRealizacion, estado)
+Reserva(id, clienteId, establecimientoId, fechaRealización, estado)
     PK(id)
     FK(clienteId)/Usuario(id)
     FK(establecimientoId)/Establecimiento(id)
@@ -578,7 +578,7 @@ LineaReserva(reservaId, packId, cantidadPack, importeLinea)
     FK(reservaId)/Reserva(id)
     FK(packId)/Pack(id)
 
-Resena(id, reservaId, puntuacion, comentario, fechaPublicacion)
+Reseña(id, reservaId, puntuacion, comentario, fechaPublicacion)
     PK(id)
     AK(reservaId)
     FK(reservaId)/Reserva(id)
