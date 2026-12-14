@@ -110,22 +110,14 @@ GROUP BY p.tipo
 ORDER BY p.tipo;
 
 -- 8. RF.08: resumir la actividad del establecimiento del empleado 2
--- por fecha de recogida.
+-- por fecha de recogida, desde hoy hasta pasado mañana.
 
 SELECT p.fechaRecogida,
        COUNT(DISTINCT r.id) AS reservasRecogidas,
        SUM(l.cantidadPack) AS unidadesEntregadas,
        SUM(l.importeLinea) AS importe
 FROM Usuario e
-JOIN Reserva r ON r.establecimientoId = e.establecimientoId
-JOIN LineaReserva l ON l.reservaId = r.id
-JOIN Pack p ON p.id = l.packId
-WHERE e.id = 2
-  AND e.rol = 'EMPLEADO'
-  AND r.estado = 'RECOGIDA'
-GROUP BY p.fechaRecogida
-ORDER BY p.fechaRecogida;
-
+JOIN Reserva r ON r.establecimientoId = e.estable
 
 -- 9. RF.09: consultar las reseñas y la puntuación media
 -- del establecimiento 1.
