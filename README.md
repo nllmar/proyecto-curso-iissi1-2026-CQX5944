@@ -448,93 +448,93 @@ para proteger las reservas de los clientes y la información operativa de los es
 
 #### 6.1.1. Matriz de trazabilidad de clases — Requisitos de información
 
-| Requisito | Administrador | Empleado | Cliente | Establecimiento | Pack | Reserva | Línea de Reserva | Reseña |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| RI-01 | ✓ | ✓ | ✓ | | | | | |
-| RI-02 | | | | ✓ | | | | |
-| RI-03 | | ✓ | | ✓ | | | | |
-| RI-04 | | ✓ | | ✓ | ✓ | | | |
-| RI-05 | | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
-| RI-06 | | | ✓ | ✓ | | ✓ | | ✓ |
+| Requisito | Administrador | Empleado | Cliente | Establecimiento | Pack | Alergeno | Reserva | Línea de Reserva | Reseña |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| RI-01 | ✓ | ✓ | ✓ | | | | | | |
+| RI-02 | | | | ✓ | | | | | |
+| RI-03 | | ✓ | | ✓ | | | | | |
+| RI-04 | | ✓ | | ✓ | ✓ | ✓ | | | |
+| RI-05 | | ✓ | ✓ | ✓ | ✓ | | ✓ | ✓ | |
+| RI-06 | | | ✓ | ✓ | | | ✓ | | ✓ |
 
 #### 6.1.2. Matriz de trazabilidad de asociaciones — Requisitos de información
 
-| Requisito | Empleado–Establecimiento | Establecimiento–Pack | Cliente–Reserva | Reserva–Establecimiento | Reserva–Línea de Reserva | Línea de Reserva–Pack | Reserva–Reseña |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| RI-01 | | | | | | | |
-| RI-02 | | | | | | | |
-| RI-03 | ✓ | | | | | | |
-| RI-04 | | ✓ | | | | | |
-| RI-05 | | ✓ | ✓ | ✓ | ✓ | ✓ | |
-| RI-06 | | | | | | | ✓ |
+| Requisito | Empleado–Establecimiento | Establecimiento–Pack | Pack–Alergeno | Cliente–Reserva | Reserva–Establecimiento | Reserva–Línea de Reserva | Línea de Reserva–Pack | Reserva–Reseña |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| RI-01 | | | | | | | | |
+| RI-02 | | | | | | | | |
+| RI-03 | ✓ | | | | | | | |
+| RI-04 | | ✓ | ✓ | | | | | |
+| RI-05 | | ✓ | | ✓ | ✓ | ✓ | ✓ | |
+| RI-06 | | | | | | | | ✓ |
 
 ### 6.2. Requisitos funcionales
 
 #### 6.2.1. Matriz de trazabilidad de clases — Requisitos funcionales
 
-| Requisito | Administrador | Empleado | Cliente | Establecimiento | Pack | Reserva | Línea de Reserva | Reseña |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| RF-01 | | | ✓ | ✓ | | | | |
-| RF-02 | | | ✓ | ✓ | ✓ | | | |
-| RF-03 | | | ✓ | ✓ | ✓ | | | |
-| RF-04 | | | ✓ | ✓ | ✓ | ✓ | ✓ | |
-| RF-05 | | | ✓ | | ✓ | ✓ | ✓ | |
-| RF-06 | | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
-| RF-07 | | ✓ | | ✓ | ✓ | | | |
-| RF-08 | | ✓ | | ✓ | ✓ | ✓ | ✓ | |
-| RF-09 | | | ✓ | ✓ | | ✓ | | ✓ |
-| RF-10 | ✓ | ✓ | ✓ | ✓ | | | | |
+| Requisito | Administrador | Empleado | Cliente | Establecimiento | Pack | Alergeno | Reserva | Línea de Reserva | Reseña |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| RF-01 | | | ✓ | ✓ | | | | | |
+| RF-02 | | | ✓ | ✓ | ✓ | | | | |
+| RF-03 | | | ✓ | ✓ | ✓ | ✓ | | | |
+| RF-04 | | | ✓ | ✓ | ✓ | | ✓ | ✓ | |
+| RF-05 | | | ✓ | | ✓ | | ✓ | ✓ | |
+| RF-06 | | ✓ | ✓ | ✓ | ✓ | | ✓ | ✓ | |
+| RF-07 | | ✓ | | ✓ | ✓ | | | | |
+| RF-08 | | ✓ | | ✓ | ✓ | | ✓ | ✓ | |
+| RF-09 | | | ✓ | ✓ | | | ✓ | | ✓ |
+| RF-10 | ✓ | ✓ | ✓ | ✓ | | | | | |
 
 #### 6.2.2. Matriz de trazabilidad de asociaciones — Requisitos funcionales
 
-| Requisito | Empleado–Establecimiento | Establecimiento–Pack | Cliente–Reserva | Reserva–Establecimiento | Reserva–Línea de Reserva | Línea de Reserva–Pack | Reserva–Reseña |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| RF-01 | | | | | | | |
-| RF-02 | | ✓ | | | | | |
-| RF-03 | | ✓ | | | | | |
-| RF-04 | | | ✓ | ✓ | ✓ | ✓ | |
-| RF-05 | | | ✓ | | ✓ | ✓ | |
-| RF-06 | ✓ | | ✓ | ✓ | ✓ | ✓ | |
-| RF-07 | ✓ | ✓ | | | | | |
-| RF-08 | ✓ | | | ✓ | ✓ | ✓ | |
-| RF-09 | | | | ✓ | | | ✓ |
-| RF-10 | ✓ | | | | | | |
+| Requisito | Empleado–Establecimiento | Establecimiento–Pack | Pack–Alergeno | Cliente–Reserva | Reserva–Establecimiento | Reserva–Línea de Reserva | Línea de Reserva–Pack | Reserva–Reseña |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| RF-01 | | | | | | | | |
+| RF-02 | | ✓ | | | | | | |
+| RF-03 | | ✓ | ✓ | | | | | |
+| RF-04 | | | | ✓ | ✓ | ✓ | ✓ | |
+| RF-05 | | | | ✓ | | ✓ | ✓ | |
+| RF-06 | ✓ | | | ✓ | ✓ | ✓ | ✓ | |
+| RF-07 | ✓ | ✓ | | | | | | |
+| RF-08 | ✓ | | | | ✓ | ✓ | ✓ | |
+| RF-09 | | | | | ✓ | | | ✓ |
+| RF-10 | ✓ | | | | | | | |
 
 ### 6.3. Reglas de negocio
 
 #### 6.3.1. Matriz de trazabilidad de clases — Reglas de negocio
 
-| Requisito | Administrador | Empleado | Cliente | Establecimiento | Pack | Reserva | Línea de Reserva | Reseña |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| RN-01 | ✓ | ✓ | ✓ | | | | | |
-| RN-02 | | | | | ✓ | | | |
-| RN-03 | | ✓ | | | ✓ | | | |
-| RN-04 | | | | | ✓ | | | |
-| RN-05 | | | ✓ | ✓ | ✓ | ✓ | ✓ | |
-| RN-06 | | | ✓ | | ✓ | ✓ | ✓ | |
-| RN-07 | | | ✓ | | ✓ | ✓ | ✓ | |
-| RN-08 | ✓ | | | | | ✓ | | |
-| RN-09 | | | ✓ | | ✓ | ✓ | ✓ | |
-| RN-10 | | | ✓ | | ✓ | ✓ | ✓ | |
-| RN-11 | | ✓ | ✓ | ✓ | | ✓ | | |
-| RN-12 | | | ✓ | | | ✓ | | ✓ |
+| Requisito | Administrador | Empleado | Cliente | Establecimiento | Pack | Alergeno | Reserva | Línea de Reserva | Reseña |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| RN-01 | ✓ | ✓ | ✓ | | | | | | |
+| RN-02 | | | | | ✓ | | | | |
+| RN-03 | | ✓ | | | ✓ | | | | |
+| RN-04 | | | | | ✓ | | | | |
+| RN-05 | | | ✓ | ✓ | ✓ | | ✓ | ✓ | |
+| RN-06 | | | ✓ | | ✓ | | ✓ | ✓ | |
+| RN-07 | | | ✓ | | ✓ | | ✓ | ✓ | |
+| RN-08 | ✓ | | | | | | ✓ | | |
+| RN-09 | | | ✓ | | ✓ | | ✓ | ✓ | |
+| RN-10 | | | ✓ | | ✓ | | ✓ | ✓ | |
+| RN-11 | | ✓ | ✓ | ✓ | | | ✓ | | |
+| RN-12 | | | ✓ | | | | ✓ | | ✓ |
 
 #### 6.3.2. Matriz de trazabilidad de asociaciones — Reglas de negocio
 
-| Requisito | Empleado–Establecimiento | Establecimiento–Pack | Cliente–Reserva | Reserva–Establecimiento | Reserva–Línea de Reserva | Línea de Reserva–Pack | Reserva–Reseña |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| RN-01 | | | | | | | |
-| RN-02 | | ✓ | | | | | |
-| RN-03 | | ✓ | | | | | |
-| RN-04 | | ✓ | | | | | |
-| RN-05 | | ✓ | | ✓ | ✓ | ✓ | |
-| RN-06 | | | | | ✓ | ✓ | |
-| RN-07 | | | | ✓ | ✓ | ✓ | |
-| RN-08 | | | | | ✓ | | |
-| RN-09 | | | ✓ | | ✓ | ✓ | |
-| RN-10 | | | | | ✓ | ✓ | |
-| RN-11 | ✓ | | ✓ | ✓ | ✓ | | |
-| RN-12 | | | ✓ | | | | ✓ |
+| Requisito | Empleado–Establecimiento | Establecimiento–Pack | Pack–Alergeno | Cliente–Reserva | Reserva–Establecimiento | Reserva–Línea de Reserva | Línea de Reserva–Pack | Reserva–Reseña |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| RN-01 | | | | | | | | |
+| RN-02 | | ✓ | | | | | | |
+| RN-03 | | ✓ | | | | | | |
+| RN-04 | | ✓ | | | | | | |
+| RN-05 | | ✓ | | | ✓ | ✓ | ✓ | |
+| RN-06 | | | | | | ✓ | ✓ | |
+| RN-07 | | | | | ✓ | ✓ | ✓ | |
+| RN-08 | | | | | | ✓ | | |
+| RN-09 | | | | ✓ | | ✓ | ✓ | |
+| RN-10 | | | | | | ✓ | ✓ | |
+| RN-11 | ✓ | | | ✓ | ✓ | ✓ | | |
+| RN-12 | | | | ✓ | | | | ✓ |
 
 -- fin entregable 2 --
 
