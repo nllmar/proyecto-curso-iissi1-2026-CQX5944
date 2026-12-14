@@ -638,27 +638,10 @@ En esta sección se relaciona el modelo conceptual (entidades, asociaciones y re
 | `sp_publicar_resena` | PROC | | | | | | | | | | | | ✓ |
 | `fn_importe_total` | FUNC | | | | | | | | | | ✓ | | |
 
-#### 8.3. Resumen por regla de negocio (R.N.01–R.N.12)
-
-| Regla | Elementos SQL que la aplican y función que cumplen |
-| --- | --- |
-| **R.N.01** | `UNIQUE(Usuario.correo)`: impide correos repetidos entre clientes, empleados y administradores, ya que todos se guardan en la misma tabla. |
-| **R.N.02** | `ck_pack_precio`: obliga a que `precioConDescuento` sea mayor que 0 y menor que `precioReferencia`. |
-| **R.N.03** | `ck_pack_stock` y tipo `INT` en `Pack.unidadesDisponibles` (solo enteros mayores o iguales que 0) y comprobación de existencias en `sp_confirmar_reserva` (impide reservar packs sin unidades suficientes, incluidos los agotados). |
-| **R.N.04** | `ck_pack_horario`: asegura que `horaFinRecogida` sea posterior a `horaInicioRecogida` dentro del mismo día (entre `00:00:00` y `23:59:59`, sin cruzar la medianoche). |
-| **R.N.05** | `PK(reservaId, packId)` en `LineaReserva` (impide repetir un pack en la misma reserva), `sp_confirmar_reserva` (exige al menos una línea válida y que todos los packs sean del mismo establecimiento y fecha) y `bu_pack` (impide cambiar el establecimiento o la franja de un pack ya reservado). |
-| **R.N.06** | `ck_linea_cantidad` (`cantidadPack > 0`), tipo `INT` en `LineaReserva.cantidadPack` (impide guardar decimales en la tabla) y validaciones de `sp_confirmar_reserva` (cantidad entera positiva y stock suficiente, creando la reserva y descontando unidades en la misma transacción con `FOR UPDATE`). |
-| **R.N.07** | `sp_confirmar_reserva`: comprueba que la hora actual sea anterior al inicio de la franja de recogida (`SYSDATE() < TIMESTAMP(p.fechaRecogida, p.horaInicioRecogida)`). |
-| **R.N.08** | `ck_reserva_estado` (solo admite `PENDIENTE`, `RECOGIDA` o `CANCELADA`), `bi_reserva` (obliga a empezar en `PENDIENTE` y a que el usuario tenga rol `CLIENTE`) y `bu_reserva` (mantiene fijos los datos originales y solo permite pasar de `PENDIENTE` a `RECOGIDA` o `CANCELADA`). |
-| **R.N.09** | `sp_cancelar_reserva`: comprueba que sea el titular, que la reserva esté `PENDIENTE` y dentro de plazo, y devuelve las unidades a `Pack` mientras cambia el estado a `CANCELADA` en la misma transacción (una sola vez, manteniendo también la validez de `unidadesDisponibles`). |
-| **R.N.10** | `ck_linea_importe` (`importeLinea > 0`), cálculo y guardado del importe en `sp_confirmar_reserva` (`cantidad * precioConDescuento`), triggers `bu_linea` y `bd_linea` (impiden modificar o eliminar líneas confirmadas, conservando el importe si cambia el precio del pack) y `fn_importe_total` (obtiene el total sumando las líneas guardadas). |
-| **R.N.11** | `sp_registrar_recogida`: comprueba que la reserva esté `PENDIENTE`, que se confirmen la entrega y el cobro, y que el usuario sea un empleado del mismo establecimiento. |
-| **R.N.12** | `UNIQUE(Reseña.reservaId)` (máximo una reseña por reserva), `ck_resena_puntuacion` (rango de 1 a 5), `bi_resena` (solo reservas `RECOGIDA`), `bu_resena` (impide cambiar la reserva asociada) y `sp_publicar_resena` (verifica el titular y que la puntuación sea entera entre 1 y 5). |
-
 **Notas:**
-- Las restricciones `ck_usuario_rol` y `ck_usuario_negocio` aparecen en 8.1 porque derivan de la jerarquía de `Usuario` y de la relación entre `Empleado` y `Establecimiento` (aunque dan soporte a `R.N.01`, `R.N.08` y `R.N.11`). Lo mismo ocurre con `UNIQUE(Alergeno.nombre)` y `PK(PackAlergeno)`, que garantizan la integridad de los alérgenos sin corresponder a una regla de negocio concreta.
-- `LineasPendientes` es una tabla temporal auxiliar que se utiliza antes de llamar a `sp_confirmar_reserva`; su clave primaria impide también repetir packs en la entrada.
-- El resto de funciones (`fn_total_reservas_pendientes`, `fn_gasto_total_cliente`, `fn_valoracion_media_establecimiento`, `fn_pack_disponible`, `fn_ahorro_pack`, `fn_total_unidades_reserva`) y procedimientos (`sp_reservas_cliente`, `sp_clientes_gasto_superior`, `sp_packs_disponibles_establecimiento`) son operaciones de consulta que no aplican reglas de negocio, por lo que no se incluyen en la matriz 8.2.
+- `ck_usuario_rol`, `ck_usuario_negocio`, `UNIQUE(Alergeno.nombre)` y `PK(PackAlergeno)` no están en la tabla 8.2 porque no son reglas de negocio, sino restricciones de las propias tablas.
+- `LineasPendientes` es solo una tabla temporal que se usa para pasar los packs al procedimiento `sp_confirmar_reserva`.
+- El resto de funciones y procedimientos no aparecen en la 8.2 porque solo se usan para consultar datos, no para comprobar reglas de negocio.
 
 Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
 -- fin entregable 3 --
