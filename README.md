@@ -445,99 +445,104 @@ para proteger las reservas de los clientes y la información operativa de los es
 
 ## 6. Matrices de trazabilidad
 
+Las marcas indican qué elementos del modelo conceptual intervienen en cada requisito o regla de negocio. `LineaReserva` es la clase de asociación de «incluye», entre `Reserva` y `Pack`.
+
 ### 6.1. Requisitos de información
 
 #### 6.1.1. Matriz de trazabilidad de clases — Requisitos de información
 
-| Requisito | Administrador | Empleado | Cliente | Establecimiento | Pack | Alergeno | Reserva | Línea de Reserva | Reseña |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| RI-01 | ✓ | ✓ | ✓ | | | | | | |
-| RI-02 | | | | ✓ | | | | | |
-| RI-03 | | ✓ | | ✓ | | | | | |
-| RI-04 | | ✓ | | ✓ | ✓ | ✓ | | | |
-| RI-05 | | ✓ | ✓ | ✓ | ✓ | | ✓ | ✓ | |
-| RI-06 | | | ✓ | ✓ | | | ✓ | | ✓ |
+| Requisito | Usuario | Administrador | Empleado | Cliente | Establecimiento | Pack | Alergeno | Reserva | LineaReserva | Reseña |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| RI-01 | ✓ | ✓ | ✓ | ✓ | | | | | | |
+| RI-02 | | | | | ✓ | | | | | |
+| RI-03 | ✓ | | ✓ | | ✓ | | | | | |
+| RI-04 | | | | | ✓ | ✓ | ✓ | | | |
+| RI-05 | | | | ✓ | ✓ | ✓ | | ✓ | ✓ | |
+| RI-06 | | | | ✓ | | | | ✓ | | ✓ |
 
 #### 6.1.2. Matriz de trazabilidad de asociaciones — Requisitos de información
 
-| Requisito | Empleado–Establecimiento | Establecimiento–Pack | Pack–Alergeno | Cliente–Reserva | Reserva–Establecimiento | Reserva–Línea de Reserva | Línea de Reserva–Pack | Reserva–Reseña |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| RI-01 | | | | | | | | |
-| RI-02 | | | | | | | | |
-| RI-03 | ✓ | | | | | | | |
-| RI-04 | | ✓ | ✓ | | | | | |
-| RI-05 | | ✓ | | ✓ | ✓ | ✓ | ✓ | |
-| RI-06 | | | | | | | | ✓ |
+| Requisito | Empleado–Establecimiento («trabaja») | Establecimiento–Pack («ofrece») | Pack–Alergeno («contiene») | Cliente–Reserva («realiza») | Reserva–Establecimiento («seRealizaEn») | Reserva–Pack («incluye») | Reserva–Reseña («recibe») |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| RI-01 | | | | | | | |
+| RI-02 | | | | | | | |
+| RI-03 | ✓ | | | | | | |
+| RI-04 | | ✓ | ✓ | | | | |
+| RI-05 | | ✓ | | ✓ | ✓ | ✓ | |
+| RI-06 | | | | ✓ | | | ✓ |
 
 ### 6.2. Requisitos funcionales
 
 #### 6.2.1. Matriz de trazabilidad de clases — Requisitos funcionales
 
-| Requisito | Administrador | Empleado | Cliente | Establecimiento | Pack | Alergeno | Reserva | Línea de Reserva | Reseña |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| RF-01 | | | ✓ | ✓ | | | | | |
-| RF-02 | | | ✓ | ✓ | ✓ | | | | |
-| RF-03 | | | ✓ | ✓ | ✓ | ✓ | | | |
-| RF-04 | | | ✓ | ✓ | ✓ | | ✓ | ✓ | |
-| RF-05 | | | ✓ | | ✓ | | ✓ | ✓ | |
-| RF-06 | | ✓ | ✓ | ✓ | ✓ | | ✓ | ✓ | |
-| RF-07 | | ✓ | | ✓ | ✓ | | | | |
-| RF-08 | | ✓ | | ✓ | ✓ | | ✓ | ✓ | |
-| RF-09 | | | ✓ | ✓ | | | ✓ | | ✓ |
-| RF-10 | ✓ | ✓ | ✓ | ✓ | | | | | |
+| Requisito | Usuario | Administrador | Empleado | Cliente | Establecimiento | Pack | Alergeno | Reserva | LineaReserva | Reseña |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| RF-01 | | | | | ✓ | | | | | |
+| RF-02 | | | | | ✓ | ✓ | | | | |
+| RF-03 | | | | | ✓ | ✓ | ✓ | | | |
+| RF-04 | | | | ✓ | ✓ | ✓ | | ✓ | ✓ | |
+| RF-05 | | | | ✓ | | ✓ | | ✓ | ✓ | |
+| RF-06 | ✓ | | ✓ | ✓ | ✓ | ✓ | | ✓ | ✓ | |
+| RF-07 | | | ✓ | | ✓ | ✓ | | | | |
+| RF-08 | | | ✓ | | ✓ | ✓ | | ✓ | ✓ | |
+| RF-09 | | | | | ✓ | | | ✓ | | ✓ |
+| RF-10 | ✓ | ✓ | ✓ | ✓ | ✓ | | | | | |
 
 #### 6.2.2. Matriz de trazabilidad de asociaciones — Requisitos funcionales
 
-| Requisito | Empleado–Establecimiento | Establecimiento–Pack | Pack–Alergeno | Cliente–Reserva | Reserva–Establecimiento | Reserva–Línea de Reserva | Línea de Reserva–Pack | Reserva–Reseña |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| RF-01 | | | | | | | | |
-| RF-02 | | ✓ | | | | | | |
-| RF-03 | | ✓ | ✓ | | | | | |
-| RF-04 | | | | ✓ | ✓ | ✓ | ✓ | |
-| RF-05 | | | | ✓ | | ✓ | ✓ | |
-| RF-06 | ✓ | | | ✓ | ✓ | ✓ | ✓ | |
-| RF-07 | ✓ | ✓ | | | | | | |
-| RF-08 | ✓ | | | | ✓ | ✓ | ✓ | |
-| RF-09 | | | | | ✓ | | | ✓ |
-| RF-10 | ✓ | | | | | | | |
+| Requisito | Empleado–Establecimiento («trabaja») | Establecimiento–Pack («ofrece») | Pack–Alergeno («contiene») | Cliente–Reserva («realiza») | Reserva–Establecimiento («seRealizaEn») | Reserva–Pack («incluye») | Reserva–Reseña («recibe») |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| RF-01 | | | | | | | |
+| RF-02 | | ✓ | | | | | |
+| RF-03 | | ✓ | ✓ | | | | |
+| RF-04 | | | | ✓ | ✓ | ✓ | |
+| RF-05 | | | | ✓ | | ✓ | |
+| RF-06 | ✓ | | | ✓ | ✓ | ✓ | |
+| RF-07 | ✓ | ✓ | | | | | |
+| RF-08 | ✓ | | | | ✓ | ✓ | |
+| RF-09 | | | | | ✓ | | ✓ |
+| RF-10 | ✓ | | | | | | |
 
 ### 6.3. Reglas de negocio
 
 #### 6.3.1. Matriz de trazabilidad de clases — Reglas de negocio
 
-| Requisito | Administrador | Empleado | Cliente | Establecimiento | Pack | Alergeno | Reserva | Línea de Reserva | Reseña |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| RN-01 | ✓ | ✓ | ✓ | | | | | | |
-| RN-02 | | | | | ✓ | | | | |
-| RN-03 | | ✓ | | | ✓ | | | | |
-| RN-04 | | | | | ✓ | | | | |
-| RN-05 | | | ✓ | ✓ | ✓ | | ✓ | ✓ | |
-| RN-06 | | | ✓ | | ✓ | | ✓ | ✓ | |
-| RN-07 | | | ✓ | | ✓ | | ✓ | ✓ | |
-| RN-08 | ✓ | | | | | | ✓ | | |
-| RN-09 | | | ✓ | | ✓ | | ✓ | ✓ | |
-| RN-10 | | | ✓ | | ✓ | | ✓ | ✓ | |
-| RN-11 | | ✓ | ✓ | ✓ | | | ✓ | | |
-| RN-12 | | | ✓ | | | | ✓ | | ✓ |
+| Requisito | Usuario | Administrador | Empleado | Cliente | Establecimiento | Pack | Alergeno | Reserva | LineaReserva | Reseña |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| RN-01 | ✓ | | | | | | | | | |
+| RN-02 | | | | | | ✓ | | | | |
+| RN-03 | | | | | | ✓ | | ✓ | ✓ | |
+| RN-04 | | | | | | ✓ | | | | |
+| RN-05 | | | | | ✓ | ✓ | | ✓ | ✓ | |
+| RN-06 | | | | | | ✓ | | ✓ | ✓ | |
+| RN-07 | | | | | | ✓ | | ✓ | ✓ | |
+| RN-08 | | | | | | | | ✓ | | |
+| RN-09 | | | | ✓ | | ✓ | | ✓ | ✓ | |
+| RN-10 | | | | | | ✓ | | ✓ | ✓ | |
+| RN-11 | | | ✓ | | ✓ | | | ✓ | | |
+| RN-12 | | | | ✓ | | | | ✓ | | ✓ |
 
 #### 6.3.2. Matriz de trazabilidad de asociaciones — Reglas de negocio
 
-| Requisito | Empleado–Establecimiento | Establecimiento–Pack | Pack–Alergeno | Cliente–Reserva | Reserva–Establecimiento | Reserva–Línea de Reserva | Línea de Reserva–Pack | Reserva–Reseña |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| RN-01 | | | | | | | | |
-| RN-02 | | ✓ | | | | | | |
-| RN-03 | | ✓ | | | | | | |
-| RN-04 | | ✓ | | | | | | |
-| RN-05 | | ✓ | | | ✓ | ✓ | ✓ | |
-| RN-06 | | | | | | ✓ | ✓ | |
-| RN-07 | | | | | ✓ | ✓ | ✓ | |
-| RN-08 | | | | | | ✓ | | |
-| RN-09 | | | | ✓ | | ✓ | ✓ | |
-| RN-10 | | | | | | ✓ | ✓ | |
-| RN-11 | ✓ | | | ✓ | ✓ | ✓ | | |
-| RN-12 | | | | ✓ | | | | ✓ |
+| Requisito | Empleado–Establecimiento («trabaja») | Establecimiento–Pack («ofrece») | Pack–Alergeno («contiene») | Cliente–Reserva («realiza») | Reserva–Establecimiento («seRealizaEn») | Reserva–Pack («incluye») | Reserva–Reseña («recibe») |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| RN-01 | | | | | | | |
+| RN-02 | | | | | | | |
+| RN-03 | | | | | | ✓ | |
+| RN-04 | | | | | | | |
+| RN-05 | | ✓ | | | ✓ | ✓ | |
+| RN-06 | | | | | | ✓ | |
+| RN-07 | | | | | | ✓ | |
+| RN-08 | | | | | | | |
+| RN-09 | | | | ✓ | | ✓ | |
+| RN-10 | | | | | | ✓ | |
+| RN-11 | ✓ | | | | ✓ | | |
+| RN-12 | | | | ✓ | | | ✓ |
+
+La RN-01 se asigna a `Usuario` porque el correo es un atributo común y su unicidad se aplica a toda la jerarquía. La RN-08 se asigna a `Reserva` porque regula el estado inicial y los cambios de estado.
 
 -- fin entregable 2 --
+
 
 ## 7. Modelo relacional en 3FN
 
@@ -610,25 +615,25 @@ En esta sección se relaciona el modelo conceptual (entidades, asociaciones y re
 | `LineaReserva` | Clase de asociación de `Reserva–Pack` | Reserva–Pack («incluye») | `PK(reservaId, packId)`, `FK(reservaId)`, `FK(packId)`, `ck_linea_cantidad`, `ck_linea_importe` |
 | `Reseña` | Reseña | Reserva–Reseña | `PK(id)`, `UNIQUE(reservaId)`, `FK(reservaId)`, `ck_resena_puntuacion` |
 
-
 #### 8.2. Matriz de trazabilidad de reglas de negocio (SQL → RN)
 
 | Elemento SQL | Tipo | RN-01 | RN-02 | RN-03 | RN-04 | RN-05 | RN-06 | RN-07 | RN-08 | RN-09 | RN-10 | RN-11 | RN-12 |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | `UNIQUE(Usuario.correo)` | CONST | ✓ | | | | | | | | | | | |
 | `ck_pack_precio` | CONST | | ✓ | | | | | | | | | | |
 | `ck_pack_stock` | CONST | | | ✓ | | | | | | | | | |
 | `ck_pack_horario` | CONST | | | | ✓ | | | | | | | | |
-| `PK(LineaReserva)` | CONST | | | | | ✓ | | | | | | | |
+| `PK(LineaReserva.reservaId, LineaReserva.packId)` | CONST | | | | | ✓ | | | | | | | |
 | `ck_linea_cantidad` | CONST | | | | | | ✓ | | | | | | |
 | `ck_linea_importe` | CONST | | | | | | | | | | ✓ | | |
+| `Reserva.estado DEFAULT 'PENDIENTE'` | DEFAULT | | | | | | | | ✓ | | | | |
 | `ck_reserva_estado` | CONST | | | | | | | | ✓ | | | | |
 | `UNIQUE(Reseña.reservaId)` | CONST | | | | | | | | | | | | ✓ |
 | `ck_resena_puntuacion` | CONST | | | | | | | | | | | | ✓ |
 | `bi_reserva` | TRIG | | | | | | | | ✓ | | | | |
-| `bu_reserva` | TRIG | | | | | | | | ✓ | | | | |
-| `bu_linea` | TRIG | | | | | | | | | | ✓ | | |
-| `bd_linea` | TRIG | | | | | | | | | | ✓ | | |
+| `bu_reserva` | TRIG | | | | | ✓ | | | ✓ | | | | |
+| `bu_linea` | TRIG | | | | | ✓ | | | | | ✓ | | |
+| `bd_linea` | TRIG | | | | | ✓ | | | | | ✓ | | |
 | `bu_pack` | TRIG | | | | | ✓ | | | | | | | |
 | `bi_resena` | TRIG | | | | | | | | | | | | ✓ |
 | `bu_resena` | TRIG | | | | | | | | | | | | ✓ |
@@ -638,10 +643,14 @@ En esta sección se relaciona el modelo conceptual (entidades, asociaciones y re
 | `sp_publicar_resena` | PROC | | | | | | | | | | | | ✓ |
 | `fn_importe_total` | FUNC | | | | | | | | | | ✓ | | |
 
-**Notas:**
-- `ck_usuario_rol`, `ck_usuario_negocio`, `UNIQUE(Alergeno.nombre)` y `PK(PackAlergeno)` no están en la tabla 8.2 porque no son reglas de negocio, sino restricciones de las propias tablas.
-- `LineasPendientes` es solo una tabla temporal que se usa para pasar los packs al procedimiento `sp_confirmar_reserva`.
-- El resto de funciones y procedimientos no aparecen en la 8.2 porque solo se usan para consultar datos, no para comprobar reglas de negocio.
+Una marca indica que el elemento SQL aplica una parte de la regla o contribuye a cumplirla.
+
+- **RN-05.** La clave primaria de `LineaReserva` impide repetir un pack en una reserva. `sp_confirmar_reserva` comprueba que haya líneas y que los packs compartan establecimiento y fecha de recogida. Los triggers conservan los datos ya confirmados.
+- **RN-08.** El valor por defecto asigna `PENDIENTE` al crear la reserva. `ck_reserva_estado` limita los valores posibles, `bi_reserva` comprueba el estado inicial y `bu_reserva` controla las transiciones.
+- **RN-10.** `ck_linea_importe` exige que el importe de línea sea positivo. `sp_confirmar_reserva` calcula el importe con el precio vigente, `bu_linea` y `bd_linea` preservan las líneas confirmadas y `fn_importe_total` suma sus importes.
+- **RN-09, RN-11 y RN-12.** Los procedimientos comprueban quién puede cancelar una reserva, registrar su recogida o publicar una reseña. Estas comprobaciones se aplican al realizar las operaciones mediante los procedimientos indicados.
+- `ck_usuario_rol`, `ck_usuario_negocio`, `UNIQUE(Alergeno.nombre)` y `PK(PackAlergeno)` son restricciones del esquema que quedan fuera de las reglas numeradas de RN-01 a RN-12.
+- `LineasPendientes` es una tabla temporal que se utiliza para pasar los packs a `sp_confirmar_reserva`. Las líneas confirmadas se guardan en `LineaReserva`.
 
 Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
 -- fin entregable 3 --
